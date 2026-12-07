@@ -1,0 +1,1709 @@
+{
+  "variants": {
+    "index": {
+      "threshold": "soil",
+      "k": 3.0,
+      "min_offset": 0.05,
+      "close": 0.0,
+      "floor": 0.3,
+      "split": 1.8,
+      "peak": 0.8,
+      "rows": false,
+      "row_tolerance": 1.0,
+      "row_min": 0.3
+    },
+    "index_and_rows": {
+      "threshold": "soil",
+      "k": 3.0,
+      "min_offset": 0.05,
+      "close": 0.0,
+      "floor": 0.3,
+      "split": 1.8,
+      "peak": 0.8,
+      "rows": true,
+      "row_tolerance": 0.75,
+      "row_min": 0.35
+    }
+  },
+  "tried": {
+    "index": 120,
+    "rows": 9
+  },
+  "log": {
+    "index": [
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7612,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7697,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7532,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7596,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7018,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7077,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6568,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.661,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6223,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6269,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.5535,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "otsu",
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.5559,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7704,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7789,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7903,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7955,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.722,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.726,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6893,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6911,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.5627,
+        "passed": 0
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.5642,
+        "passed": 0
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.4643,
+        "passed": 0
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.4652,
+        "passed": 0
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7877,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7961,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.797,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.8018,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7501,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7572,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7217,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7249,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6458,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6489,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.5617,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.5624,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7928,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.8013,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7961,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.8017,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7852,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7932,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7498,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7538,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7285,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7326,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6427,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6449,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7863,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7934,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7889,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.794,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7382,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7435,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7176,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7202,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6555,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6573,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.585,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.5852,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7905,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7981,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7902,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7958,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.746,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7526,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7251,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7288,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6785,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6817,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6198,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6201,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7921,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.8004,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7889,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7946,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7691,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7762,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7381,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7418,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7216,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7259,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6603,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 4.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6624,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7745,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7818,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7872,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.794,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7758,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7823,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.752,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7556,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7357,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7408,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6808,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.03,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6821,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7746,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.782,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7873,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7941,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7763,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7833,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.752,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7559,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7372,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7424,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6826,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.05,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.684,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7746,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7829,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7871,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7937,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7811,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7889,
+        "passed": 4
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7551,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.2,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7597,
+        "passed": 2
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.7476,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.15,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.7534,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.5,
+          "rows": false
+        },
+        "mean_f1": 0.6918,
+        "passed": 1
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 6.0,
+          "min_offset": 0.08,
+          "close": 0.4,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": false
+        },
+        "mean_f1": 0.6939,
+        "passed": 1
+      }
+    ],
+    "rows": [
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 0.5,
+          "row_min": 0.2
+        },
+        "mean_f1": 0.8072,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 0.5,
+          "row_min": 0.35
+        },
+        "mean_f1": 0.8115,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 0.5,
+          "row_min": 0.5
+        },
+        "mean_f1": 0.8046,
+        "passed": 3
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 0.75,
+          "row_min": 0.2
+        },
+        "mean_f1": 0.8118,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 0.75,
+          "row_min": 0.35
+        },
+        "mean_f1": 0.8145,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 0.75,
+          "row_min": 0.5
+        },
+        "mean_f1": 0.8079,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 1.0,
+          "row_min": 0.2
+        },
+        "mean_f1": 0.8116,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 1.0,
+          "row_min": 0.35
+        },
+        "mean_f1": 0.8139,
+        "passed": 5
+      },
+      {
+        "params": {
+          "threshold": "soil",
+          "k": 3.0,
+          "min_offset": 0.05,
+          "close": 0.0,
+          "floor": 0.3,
+          "peak": 0.8,
+          "rows": true,
+          "row_tolerance": 1.0,
+          "row_min": 0.5
+        },
+        "mean_f1": 0.8075,
+        "passed": 5
+      }
+    ]
+  }
+}

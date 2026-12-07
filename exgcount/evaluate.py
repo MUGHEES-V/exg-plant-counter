@@ -42,13 +42,23 @@ def measure(d: Detection) -> dict:
     }
 
 
+def measure_set(per_picture: list[dict]) -> dict:
+    """The measurements of a set of pictures: the median over the pictures, and for the rows the share
+    of all detections that the row filter dropped. Each entry is measure() plus "dropped" and "kept"."""
+    out = {k: float(np.median([m[k] for m in per_picture])) for k in ("separation", "size", "merged", "green")}
+    dropped = sum(m["dropped"] for m in per_picture)
+    found = dropped + sum(m["kept"] for m in per_picture)
+    out["off_rows"] = dropped / found if found else 0.0
+    return out
+
+
 def _one_image(job):
     path, boxes, params = job
     d = detect(read_image(Path(path)), Params(**params))
     s = score(d.points, boxes)
     g = score(d.points, boxes, greedy=True)
     m = measure(d)
-    m["off_rows"] = d.off_rows
+    m["dropped"], m["kept"] = d.off_rows, len(d.points)
     return (s.tp, s.fp, s.fn), g.tp, m
 
 
@@ -71,9 +81,7 @@ def evaluate(sessions: list[Session], params: Params, workers: int = 1) -> dict:
         total = Score()
         for (tp, fp, fn), _, _ in mine:
             total = total + Score(tp, fp, fn)
-        measures = {k: float(np.median([m[k] for _, _, m in mine])) for k in ("separation", "size", "merged", "green")}
-        dropped = sum(m["off_rows"] for _, _, m in mine)
-        measures["off_rows"] = dropped / (total.detected + dropped) if total.detected + dropped else 0.0
+        measures = measure_set([m for _, _, m in mine])
         out[s.key] = {
             "crop": s.crop, "site": s.site, "stage": s.stage, "images": len(mine),
             "labelled": total.labelled, "detected": total.detected,

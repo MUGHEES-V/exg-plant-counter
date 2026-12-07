@@ -24,6 +24,9 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = ["exgcount"]
 
+[tool.setuptools.package-data]
+exgcount = ["frozen.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "tests"]

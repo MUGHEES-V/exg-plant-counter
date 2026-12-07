@@ -1,0 +1,53 @@
+{
+  "variants": {
+    "index": {
+      "threshold": "soil",
+      "k": 3.0,
+      "min_offset": 0.05,
+      "close": 0.0,
+      "floor": 0.3,
+      "split": 1.8,
+      "peak": 0.8,
+      "rows": false,
+      "row_tolerance": 1.0,
+      "row_min": 0.3
+    },
+    "index_and_rows": {
+      "threshold": "soil",
+      "k": 3.0,
+      "min_offset": 0.05,
+      "close": 0.0,
+      "floor": 0.3,
+      "split": 1.8,
+      "peak": 0.8,
+      "rows": true,
+      "row_tolerance": 0.75,
+      "row_min": 0.35
+    }
+  },
+  "rule": [
+    {
+      "measure": "merged",
+      "op": "<=",
+      "threshold": 0.2959
+    },
+    {
+      "measure": "off_rows",
+      "op": "<=",
+      "threshold": 0.0668
+    }
+  ],
+  "fit": {
+    "sessions": 16,
+    "passed": 5,
+    "right": 14,
+    "always_fail_right": 11,
+    "leave_one_site_out_right": 6,
+    "leave_one_site_out_table": {
+      "said_pass_passed": 1,
+      "said_pass_failed": 6,
+      "said_fail_passed": 4,
+      "said_fail_failed": 5
+    }
+  }
+}
