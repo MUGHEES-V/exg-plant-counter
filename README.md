@@ -40,7 +40,9 @@ The order matters, so it is in the commit history:
 1. [`PROTOCOL.md`](PROTOCOL.md), the detector and the scoring were committed before the detector had run on any picture of the dataset. The protocol fixes the split, the pass marks and the scoring, and says what I had already seen.
 2. The split is by site name only: sites at even positions in the alphabet are for tuning, the others are held out. No held-out session is from a site I tuned on.
 3. Settings and the rule below were chosen on the 16 tuning sessions and committed.
-4. The 11 held-out sessions were run once. Nothing was changed afterwards.
+4. The 11 held-out sessions were run once. No setting and no line of the detector, the scoring or the rule was changed afterwards.
+
+One thing weakens the word "held-out": before I wrote the split I had looked at one picture of `sugarbeet/3_charmont_2017_1` with its boxes drawn, and that session landed on the held-out side. I had no detection result for it. The protocol lists everything I had seen.
 
 Scoring: a detection is one point. It is right when it lies inside a labelled box, and each box can be claimed once. Points and boxes are paired by a maximum matching, because neighbouring boxes overlap.
 
@@ -124,7 +126,6 @@ How much weight this carries:
 - Before the held-out run I checked the rule on the tuning side by leaving one site out at a time and fitting on the rest. It was right on 6 of 16, worse than always saying "fail" (11 of 16). I wrote in the protocol that I expected little. The held-out table is better than that check predicted, and one good table does not cancel the bad check.
 - On the 16 sessions it was fitted on, the rule is right on 14. That number is a fit, not a test.
 - In both tables the rule was never wrong when it said "pass" (5 of 5 held-out, 3 of 3 on the sessions it was fitted on). Its mistakes were all fields it warned about that passed anyway.
-
 - The rule sits close to its edge exactly where the method is worst. Once a canopy has fully closed, the measured "plant" is a whole chain, nothing is larger than 1.8 of it, and the merged share reads low again. I saw this after the held-out run: on all eight pictures of `sugarbeet/3_charmont_2018_2` the merged share is 0.332 and the rule says "fail", but on the first three alone it is 0.276 and the rule says "pass", for a session where two plants in three are missed. The plant size it prints (82, 101 and 231 pixels on those three) is the better warning there, and the rule does not use it.
 
 I would use `exgcount measure` as a warning light for merged canopy and weeds, read the plant size it prints as well, and still check a handful of plots by hand before trusting a count.
@@ -156,13 +157,21 @@ python tools/evaluate.py --data data/UAVmulticrop --split held-out --out results
 python tools/tables.py                               # the tables on this page
 ```
 
-`tools/tune.py` and `tools/fit_rule.py` redo the tuning and the rule fit, and `tools/examples.py` makes the two pictures at the top. The result files behind every number here are in [`results/`](results/).
+To redo the tuning and the rule fit as well, which overwrites the frozen file:
+
+```
+python tools/tune.py --data data/UAVmulticrop --out results/tuning.json
+python tools/evaluate.py --data data/UAVmulticrop --split tune --params results/tuning.json --out results/tune.json
+python tools/fit_rule.py --tune results/tune.json --params results/tuning.json --out exgcount/frozen.json
+```
+
+`tools/examples.py` makes the two pictures at the top. The result files behind every number here are in [`results/`](results/).
 
 ## What was run
 
 December 2026, on Windows 11 with Python 3.12, NumPy 2.5.5 and OpenCV 5.1.0.
 
-- The grid search on the 16 tuning sessions, the rule fit, one run on the tuning side and one run on the held-out side. The outputs are in `results/` as written by the tools.
+- The grid search on the 16 tuning sessions, the scoring of the tuning side with the chosen settings, the rule fit, and one run on the held-out side. The outputs are in `results/` as written by the tools.
 - 44 tests on drawn fields: the index, the threshold, the split of touching plants, the row finder, the matching, the exports, the rule and both commands. They run on Python 3.10 and 3.13 on every push.
 
 What was not run:
@@ -184,6 +193,6 @@ The code is under the MIT licence.
 
 The dataset is not in this repo. It is UAVmulticrop by Etienne David and co-authors: "Plant detection and counting from high-resolution RGB images acquired from UAVs: comparison between deep-learning and handcrafted methods with application to maize, sugar beet, and sunflower crops", bioRxiv 2021, [doi:10.1101/2021.04.27.441631](https://doi.org/10.1101/2021.04.27.441631). The data is on Zenodo, [record 4890370](https://zenodo.org/records/4890370), under CC BY 4.0.
 
-The two pictures in `media/` are cut-outs of pictures from that dataset with my detections and the dataset's boxes drawn on them. They stay under CC BY 4.0 with the same credit.
+The two pictures in `media/` are cut-outs of pictures from that dataset with my detections and the dataset's boxes drawn on them. They stay under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the same credit.
 
-The excess-green index is from Woebbecke et al., "Color indices for weed identification under various soil, residue, and lighting conditions", Transactions of the ASAE 38(1), 1995.
+The excess-green index is from Woebbecke, Meyer, Von Bargen and Mortensen, "Color indices for weed identification under various soil, residue, and lighting conditions", Transactions of the ASAE 38(1), 259-269, 1995, [doi:10.13031/2013.27838](https://doi.org/10.13031/2013.27838).
