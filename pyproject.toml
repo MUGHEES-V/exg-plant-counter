@@ -1,0 +1,29 @@
+[project]
+name = "exgcount"
+version = "0.1.0"
+description = "Count plants in drone pictures with a vegetation index and plain image processing. No network."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Mughees Ul Haq" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+exgcount = "exgcount.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MUGHEES-V/exg-plant-counter"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["exgcount"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
