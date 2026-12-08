@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/MUGHEES-V/exg-plant-counter/actions/workflows/test.yml/badge.svg)](https://github.com/MUGHEES-V/exg-plant-counter/actions/workflows/test.yml)
 
-Counts crop plants in drone pictures with a vegetation index and plain image processing. There is no neural network in it and nothing to train. I tested it on a public dataset, with the settings frozen before the held-out part was run, and this page reports what came out, including where it does not work.
+Counts crop plants in drone pictures with a vegetation index and plain image processing. There is no neural network in it and nothing to train. Where plants stand apart it counts them well: F1 between 0.955 and 0.986 on the five best of 11 held-out sessions of a public dataset, with the count within 6%. I froze the settings before the held-out part was run, and this page reports everything that came out, including where the method stops working and how to tell beforehand.
 
 | Young sugar beet: 111 of 114 plants found | Later sugar beet: 34 of 80 plants found |
 |---|---|
@@ -19,7 +19,7 @@ Dataset: UAVmulticrop (David et al. 2021), 27 sessions of maize, sugar beet and 
 | Held-out sessions | 11 | 68 | 6,770 | 6 of 11 | 7 of 11 |
 | Tuning sessions | 16 | 121 | 9,352 | 4 of 16 | 5 of 16 |
 
-So the method works on some fields and not on others. On the five best held-out sessions F1 is between 0.955 and 0.986 and the count is within 6%. On the two worst it finds a third to a half of the plants. The rest of this page is about telling the two cases apart.
+Where plants stand apart, the index is enough: on the five best held-out sessions F1 is between 0.955 and 0.986 and the count is within 6%, with nothing trained. Where plants touch along the row it is not: on the two worst sessions it finds a third to a half of the plants. The rest of this page is about telling the two cases apart before labelling anything.
 
 The held-out sessions turned out easier than the tuning sessions. Three of them are sugar beet at the earliest stage, which all pass, and the tuning side has no sugar beet at that stage. I wrote that weakness of the split down before the run. Do not read 7 of 11 as "works on two fields in three".
 
