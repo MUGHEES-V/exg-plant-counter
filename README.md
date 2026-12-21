@@ -4,6 +4,10 @@
 
 Counts crop plants in drone pictures with a vegetation index and plain image processing. There is no neural network in it and nothing to train. Where plants stand apart it counts them well: F1 between 0.955 and 0.986 on the five best of 11 held-out sessions of a public dataset, with the count within 6%. I froze the settings before the held-out part was run, and this page reports everything that came out, including where the method stops working and how to tell beforehand.
 
+![Young sugar beet on bare soil, the excess-green index as a grey picture, the plant mask outlined with a red dot on every plant, and the dataset's boxes; then later sugar beet with plants touching along the row, where most boxes have no dot](media/clip.gif)
+
+Made by [`tools/clip.py`](tools/clip.py) from the same two pictures and settings as the pictures below, in this order: the cut-out, the excess-green index as the package computes it (stretched for display, brighter is greener), the cyan plant mask and the red dots, then the dataset's white boxes; the same for the later sugar beet, where most boxes have no dot. The pace is set for reading, not the speed of the tool.
+
 | Young sugar beet: 111 of 114 plants found | Later sugar beet: 34 of 80 plants found |
 |---|---|
 | ![Young sugar beet plants on bare soil, each with one dot](media/works.jpg) | ![Larger sugar beet plants touching along the row, most without a dot](media/fails.jpg) |
@@ -165,7 +169,7 @@ python tools/evaluate.py --data data/UAVmulticrop --split tune --params results/
 python tools/fit_rule.py --tune results/tune.json --params results/tuning.json --out exgcount/frozen.json
 ```
 
-`tools/examples.py` makes the two pictures at the top. The result files behind every number here are in [`results/`](results/).
+`tools/examples.py` makes the two pictures in the table, and `tools/clip.py --data data/UAVmulticrop --out media/clip.gif` makes the clip (it needs Pillow and ffmpeg). The result files behind every number here are in [`results/`](results/).
 
 ## What was run
 
@@ -193,6 +197,6 @@ The code is under the MIT licence.
 
 The dataset is not in this repo. It is UAVmulticrop by Etienne David and co-authors: "Plant detection and counting from high-resolution RGB images acquired from UAVs: comparison between deep-learning and handcrafted methods with application to maize, sugar beet, and sunflower crops", bioRxiv 2021, [doi:10.1101/2021.04.27.441631](https://doi.org/10.1101/2021.04.27.441631). The data is on Zenodo, [record 4890370](https://zenodo.org/records/4890370), under CC BY 4.0.
 
-The two pictures in `media/` are cut-outs of pictures from that dataset with my detections and the dataset's boxes drawn on them. They stay under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the same credit.
+The two pictures and the clip in `media/` are cut-outs of pictures from that dataset with my detections and the dataset's boxes drawn on them (changes: cropped, scaled, recompressed as JPEG or GIF, index picture, annotations and captions added). They stay under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the same credit.
 
 The excess-green index is from Woebbecke, Meyer, Von Bargen and Mortensen, "Color indices for weed identification under various soil, residue, and lighting conditions", Transactions of the ASAE 38(1), 259-269, 1995, [doi:10.13031/2013.27838](https://doi.org/10.13031/2013.27838).
