@@ -1,14 +1,13 @@
-"""The short clip at the top of the README, drawn from the two pictures of tools/examples.py.
+"""The short clip at the top of the README, drawn from the first picture of tools/examples.py.
 
     python tools/clip.py --data path/to/UAVmulticrop --out media/clip.gif --mp4 clip.mp4
 
-It runs the same code as tools/examples.py on the same two pictures: the first picture of the held-out session
-`sugarbeet/1_memmie_2017_1` and of `sugarbeet/3_charmont_2018_2`, the frozen index-and-rows settings and the same
-960 x 540 cut-outs. First, the young sugar beet: the cut-out, then the excess-green index as the package computes it
-(`Detection.exg`, brighter is greener, stretched for display between the 1st and the 99.5th percentile of the valid
-pixels of the whole picture), then the plant mask outlined and one red dot per detection, then the dataset's boxes in
-white. Then the later sugar beet, where plants touch along the row: the mask and the dots, then the boxes, most of
-which have no dot. Nothing is drawn that the package did not return. The timing is for reading, not the speed of the
+It runs the same code as tools/examples.py on its first picture: the first picture of the held-out session
+`sugarbeet/1_memmie_2017_1`, the frozen index-and-rows settings and the same 960 x 540 cut-out. The young sugar beet:
+the cut-out, then the excess-green index as the package computes it (`Detection.exg`, brighter is greener, stretched
+for display between the 1st and the 99.5th percentile of the valid pixels of the whole picture), then the plant mask
+outlined and one red dot per detection, then the dataset's boxes in white. The failure picture is left to the README.
+Nothing is drawn that the package did not return. The timing is for reading, not the speed of the
 tool. Needs Pillow and ffmpeg, which the package does not.
 """
 import argparse
@@ -31,16 +30,13 @@ from exgcount.detect import Params, detect  # noqa: E402
 from exgcount.rule import FROZEN  # noqa: E402
 
 CREDIT = "Pictures: UAVmulticrop, David et al. 2021, CC BY 4.0"
-# (start, end, caption) in seconds. The first picture runs until CUT, the second after it.
+# (start, end, caption) in seconds
 CAPTIONS = [(0.0, 1.2, "Young sugar beet on bare soil"),
             (1.2, 3.0, "The excess-green index: brighter is greener"),
             (3.0, 4.4, "Plant mask outlined, one red dot each"),
-            (4.4, 5.8, "White boxes: the dataset's labels"),
-            (5.8, 7.4, "Later: plants touch along the rows"),
-            (7.4, 9.2, "Fails: most labelled plants get no dot")]
-CUT, END = 5.8, 9.2
+            (4.4, 6.8, "White boxes: the dataset's labels")]
+END = 6.8
 INDEX_AT, PHOTO_AT, MARKS_AT, BOXES_AT = 1.2, 3.0, 3.2, 4.4
-MARKS_B_AT, BOXES_B_AT = 5.9, 7.5
 FADE = 0.3
 DARK = (17, 20, 24)
 CYAN, WHITE, RED = (0, 255, 255), (255, 255, 255), (255, 0, 0)  # RGB
@@ -55,7 +51,7 @@ def compute(data: Path) -> list[dict]:
     by_key = {s.key: s for s in sessions(data)}
     params = Params(**FROZEN["index_and_rows"])
     out = []
-    for key in EXAMPLES.values():
+    for key in (EXAMPLES["works"],):
         _, path, boxes = next(iter(images(by_key[key])))
         bgr = cv2.imdecode(np.fromfile(str(path), np.uint8), cv2.IMREAD_COLOR)
         d = detect(bgr, params)
@@ -106,22 +102,16 @@ def marks(img: np.ndarray, sc: dict, k: float, what: str) -> None:
 
 def picture(t: float, scenes: list[dict], width: int, area: int) -> np.ndarray:
     k = width / W
-    a, b = scenes
+    a = scenes[0]
     size = (width, area)
     fit = lambda x: cv2.resize(x, size, interpolation=cv2.INTER_AREA if width < W else cv2.INTER_CUBIC)
-    if t < CUT:
-        photo, index = fit(a["photo"]), fit(a["index"])
-        img = blend(photo, index, ease((t - INDEX_AT) / FADE))
-        img = blend(img, photo, ease((t - PHOTO_AT) / FADE))
-        m = ease((t - MARKS_AT) / FADE)
-        img = layer(img, m, lambda x: marks(x, a, k, "mask"))
-        img = layer(img, ease((t - BOXES_AT) / FADE), lambda x: marks(x, a, k, "boxes"))
-        return layer(img, m, lambda x: marks(x, a, k, "dots"))
-    img = fit(b["photo"])
-    m = ease((t - MARKS_B_AT) / FADE)
-    img = layer(img, m, lambda x: marks(x, b, k, "mask"))
-    img = layer(img, ease((t - BOXES_B_AT) / FADE), lambda x: marks(x, b, k, "boxes"))
-    return layer(img, m, lambda x: marks(x, b, k, "dots"))
+    photo, index = fit(a["photo"]), fit(a["index"])
+    img = blend(photo, index, ease((t - INDEX_AT) / FADE))
+    img = blend(img, photo, ease((t - PHOTO_AT) / FADE))
+    m = ease((t - MARKS_AT) / FADE)
+    img = layer(img, m, lambda x: marks(x, a, k, "mask"))
+    img = layer(img, ease((t - BOXES_AT) / FADE), lambda x: marks(x, a, k, "boxes"))
+    return layer(img, m, lambda x: marks(x, a, k, "dots"))
 
 
 def frame_at(t: float, scenes: list[dict], width: int, height: int, area: int, fonts) -> np.ndarray:

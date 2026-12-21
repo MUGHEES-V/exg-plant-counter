@@ -4,9 +4,9 @@
 
 Counts crop plants in drone pictures with a vegetation index and plain image processing. There is no neural network in it and nothing to train. Where plants stand apart it counts them well: F1 between 0.955 and 0.986 on the five best of 11 held-out sessions of a public dataset, with the count within 6%. I froze the settings before the held-out part was run, and this page reports everything that came out, including where the method stops working and how to tell beforehand.
 
-![Young sugar beet on bare soil, the excess-green index as a grey picture, the plant mask outlined with a red dot on every plant, and the dataset's boxes; then later sugar beet with plants touching along the row, where most boxes have no dot](media/clip.gif)
+![Young sugar beet on bare soil, the excess-green index as a grey picture, the plant mask outlined with a red dot on every plant, and the dataset's boxes](media/clip.gif)
 
-Made by [`tools/clip.py`](tools/clip.py) from the same two pictures and settings as the pictures below, in this order: the cut-out, the excess-green index as the package computes it (stretched for display, brighter is greener), the cyan plant mask and the red dots, then the dataset's white boxes; the same for the later sugar beet, where most boxes have no dot. The pace is set for reading, not the speed of the tool.
+Made by [`tools/clip.py`](tools/clip.py) from the first picture and the settings of the pictures below, in this order: the cut-out, the excess-green index as the package computes it (stretched for display, brighter is greener), the cyan plant mask and the red dots, then the dataset's white boxes. The pace is set for reading, not the speed of the tool.
 
 | Young sugar beet: 111 of 114 plants found | Later sugar beet: 34 of 80 plants found |
 |---|---|
